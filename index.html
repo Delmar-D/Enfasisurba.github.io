@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Trabajo - Énfasis Proyectación Urbanística I</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .urban-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid;
+        }
+        
+        .stat-card.lab1 { border-color: #3498db; }
+        .stat-card.lab2 { border-color: #e74c3c; }
+        .stat-card.lab3 { border-color: #2ecc71; }
+        .stat-card.final { border-color: #f39c12; }
+        
+        .stat-card h3 {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ecf0f1;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #7f8c8d;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab:hover {
+            color: #2c3e50;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #ecf0f1;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        
+        .timeline-item.lab1 { border-color: #3498db; }
+        .timeline-item.lab2 { border-color: #e74c3c; }
+        .timeline-item.lab3 { border-color: #2ecc71; }
+        .timeline-item.clase { border-color: #95a5a6; }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -44px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid;
+            border-color: inherit;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+        
+        .timeline-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .timeline-description {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .priority {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .priority.alta {
+            background: #ffe5e5;
+            color: #e74c3c;
+        }
+        
+        .priority.media {
+            background: #fff3cd;
+            color: #f39c12;
+        }
+        
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .week-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .week-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .week-tasks {
+            list-style: none;
+        }
+        
+        .week-tasks li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.95em;
+        }
+        
+        .week-tasks li:last-child {
+            border-bottom: none;
+        }
+        
+        .tips {
+            background: #d4edda;
+            border-left: 4px solid #2ecc71;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tips h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        
+        .tips ul {
+            margin-left: 20px;
+        }
+        
+        .tips li {
+            margin: 8px 0;
+            color: #155724;
+        }
+        
+        .recursos {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .recursos h3 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+        
+        .recursos ul {
+            margin-left: 20px;
+        }
+        
+        .recursos li {
+            margin: 8px 0;
+            color: #0c5460;
+        }
+        
+        .lab-box {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .lab-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .lab-content {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .lab-content ul {
+            margin-left: 20px;
+        }
+        
+        .lab-content li {
+            margin: 8px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .component-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 3px solid #3498db;
+        }
+        
+        .component-card h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        
+        .component-card p {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .cities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .city-item {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .evaluation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .evaluation-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .evaluation-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .evaluation-table tr:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏙️ Énfasis en Proyectación Urbanística I</h1>
+            <p>La Dimensión Morfológica de la Ciudad</p>
+            <div class="urban-badge">Ciudades Comparadas • Análisis Morfológico • Sistemas Urbanos</div>
+            <p style="font-size: 0.9em; margin-top: 15px;">Universidad Nacional de Colombia | Semestre 2026-1S</p>
+            <p style="font-size: 0.85em; margin-top: 5px;">Prof. Javier Antonio Soto Hoyos</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card lab1">
+                <h3>Laboratorio 1</h3>
+                <div class="value">40%</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Proyectar la Ciudad</p>
+            </div>
+            <div class="stat-card lab2">
+                <h3>Laboratorio 2</h3>
+                <div class="value">20%</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Ciudad como Partes</p>
+            </div>
+            <div class="stat-card lab3">
+                <h3>Laboratorio 3</h3>
+                <div class="value">30%</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Proyectar el Lugar</p>
+            </div>
+            <div class="stat-card final">
+                <h3>Módulo 4</h3>
+                <div class="value">10%</div>
+                <p style="margin-top: 10px; font-size: 0.9em;">Entrega Final</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('cronograma')">📅 Cronograma</button>
+                <button class="tab" onclick="showTab('laboratorios')">🔬 Laboratorios</button>
+                <button class="tab" onclick="showTab('metodologia')">📐 Metodología</button>
+                <button class="tab" onclick="showTab('ciudades')">🌆 Ciudades de Estudio</button>
+                <button class="tab" onclick="showTab('recursos')">📚 Recursos</button>
+                <button class="tab" onclick="showTab('evaluacion')">📊 Evaluación</button>
+            </div>
+            
+            <!-- CRONOGRAMA -->
+            <div id="cronograma" class="tab-content active">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">Cronograma del Semestre</h2>
+                
+                <div class="tips">
+                    <h3>🎯 Objetivo del Curso</h3>
+                    <p style="color: #155724; margin-top: 10px;">
+                        Profundizar y consolidar el conocimiento de la materialidad de la ciudad sobre tres dimensiones básicas: <strong>Espacial, Formal y Geométrica</strong>. Se estudian ciudades colombianas mediante análisis por componentes, utilizando la técnica de capas para entender relaciones, coincidencias y el peso de cada elemento en la expresión morfológica de cada ciudad.
+                    </p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Feb 2-4 - Semanas 1-2</div>
+                        <div class="timeline-title">Introducción al Curso</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 2:</strong> Desarrollo individual Módulo 1<br>
+                            • <strong>Mié 4:</strong> Presentación del curso y asignación de ciudades<br>
+                            • Repartición de temas urbanos contemporáneos<br>
+                            • Explicación del programa y metodología
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Feb 9-11 - Semanas 2-3</div>
+                        <div class="timeline-title">Metodología de Análisis</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 9:</strong> Desarrollo Módulo 1 (HOMO SAPIENS)<br>
+                            • <strong>Mié 11:</strong> Presentación metodología de análisis de ciudades<br>
+                            • Video: El Plan Piloto para Bogotá<br>
+                            • Inicio análisis de ciudad asignada
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Feb 16-18 - Semana 3</div>
+                        <div class="timeline-title">Relación Ciudad-Región</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 16:</strong> Desarrollo Módulo 1<br>
+                            • <strong>Mié 18:</strong> Elementos estructurantes de la ciudad<br>
+                            • Lectura: El Plan Piloto para Medellín<br>
+                            • Video: El túnel de Crespo<br>
+                            • Estructurantes naturales escala región y ciudad
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item lab1">
+                        <div class="timeline-date">Feb 23 - Semana 4</div>
+                        <div class="timeline-title">📌 ENTREGA LABORATORIO 1 (40%)</div>
+                        <div class="timeline-description">
+                            <strong>PROYECTAR LA CIUDAD - Ciudad y Territorio</strong><br><br>
+                            Entregables:<br>
+                            • Espacio geográfico (ubicación, región, características)<br>
+                            • Espacio urbano público/privado (Plano Nolli)<br>
+                            • Elementos estructurantes y estructurados<br>
+                            • Trazado y desarrollo histórico<br>
+                            • Presentación digital tipo blog (PowerPoint)<br>
+                            • Planimetrías 1:10.000 y 1:5.000<br>
+                            • Sistema de capas (layers)<br><br>
+                            <strong>Lectura:</strong> Plan y Proyecto
+                        </div>
+                        <span class="priority alta">ENTREGA MAYOR - 40%</span>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Feb 25 - Semana 4</div>
+                        <div class="timeline-title">Escala Ciudad-Sector</div>
+                        <div class="timeline-description">
+                            • Relación ciudad-región<br>
+                            • Lectura: La estructura espacial del centro de Medellín (1ª parte)<br>
+                            • Definición de escala, estructurante y estructurado<br>
+                            • Geografía, topografía, hidrografía y clima
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Mar 2-4 - Semana 5</div>
+                        <div class="timeline-title">Presentación Módulo 2</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 2:</strong> Desarrollo individual Módulo 2<br>
+                            • <strong>Mié 4:</strong> Presentación metodología escala ciudades-sector<br>
+                            • Asignación de estudios de caso escala intermedia<br>
+                            • Relación ciudad-sector<br><br>
+                            <strong>Nota SIA:</strong> 30%
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Mar 9-11 - Semana 6</div>
+                        <div class="timeline-title">Elementos Urbanos Intermedios</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 9:</strong> Desarrollo Módulo 2<br>
+                            • <strong>Mié 11:</strong> La estructura espacial del centro de Medellín (2ª parte)<br>
+                            • Definición de: Nodo, Tensor, Zócalo Urbano<br>
+                            • Calle, Plaza, Monumento
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Mar 16-18 - Semana 7</div>
+                        <div class="timeline-title">Formas de Edificación</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 16:</strong> Desarrollo Módulo 2<br>
+                            • <strong>Mié 18:</strong> Trazado, geometría, espacio urbano<br>
+                            • Tejido, granulometría y textura urbana
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item lab2">
+                        <div class="timeline-date">Mar 23 - Semana 8</div>
+                        <div class="timeline-title">📌 ENTREGA LABORATORIO 2 (20%)</div>
+                        <div class="timeline-description">
+                            <strong>LA CIUDAD COMO CONJUNTO DE PARTES</strong><br><br>
+                            Entregables:<br>
+                            • Identificación de un sector urbano con identidad propia<br>
+                            • Análisis de componentes del sector<br>
+                            • Relación del sector con la ciudad completa<br>
+                            • Tejido, textura y granulometría urbana<br>
+                            • Elementos singulares del sector<br>
+                            • Planimetría detallada del sector
+                        </div>
+                        <span class="priority alta">ENTREGA OBLIGATORIA - 20%</span>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Mar 25 - Semana 8</div>
+                        <div class="timeline-title">Análisis Visual</div>
+                        <div class="timeline-description">
+                            • El análisis visual urbano<br>
+                            • Tejido, textura y granulometría urbana<br>
+                            • Presentación planes parciales:<br>
+                              - Ciudadela El Porvenir (Bogotá)<br>
+                              - Santa Bárbara (Buga)
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Abr 6-8 - Semana 9</div>
+                        <div class="timeline-title">Presentación Módulo 3</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 6:</strong> Desarrollo Módulo 3<br>
+                            • <strong>Mié 8:</strong> Presentación metodología escala recinto urbano<br>
+                            • Asignación de estudios de caso sobre el recinto urbano
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Abr 13-15 - Semana 10</div>
+                        <div class="timeline-title">Sistemas Urbanos</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 13:</strong> Desarrollo Módulo 3<br>
+                            • <strong>Mié 15:</strong> Sistemas urbanos y red de espacios públicos<br>
+                            • La arquitectura en la ciudad
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Abr 20-22 - Semana 11</div>
+                        <div class="timeline-title">Suelo y Manzana</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 20:</strong> Desarrollo Módulo 3<br>
+                            • <strong>Mié 22:</strong> Suelo de dominio privado, la manzana<br><br>
+                            <strong>Nota SIA:</strong> 60%
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item lab3">
+                        <div class="timeline-date">Abr 27 - Semana 12</div>
+                        <div class="timeline-title">📌 ENTREGA LABORATORIO 3 (30%)</div>
+                        <div class="timeline-description">
+                            <strong>PROYECTAR EL LUGAR - Recintos Urbanos</strong><br><br>
+                            Entregables:<br>
+                            • Análisis de recinto urbano específico<br>
+                            • Relación arquitectura-espacio público<br>
+                            • Zócalo urbano y plano vertical del edificio<br>
+                            • Secuencia de vacíos urbanos<br>
+                            • Calle y plaza como elementos configuradores<br>
+                            • Plantas, cortes y perspectivas del recinto
+                        </div>
+                        <span class="priority alta">ENTREGA MAYOR - 30%</span>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">Abr 28 - Semana 12</div>
+                        <div class="timeline-title">Lote y Geometría</div>
+                        <div class="timeline-description">
+                            • Lote, geometría y tamaño<br>
+                            • Presentación Módulo 3<br>
+                            • Retroalimentación de entregas
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">May 4-6 - Semana 13</div>
+                        <div class="timeline-title">Arquitectura Urbana</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 4:</strong> Desarrollo Módulo 4<br>
+                            • <strong>Mié 6:</strong> Arquitectura, zócalo, alineación, perfil<br>
+                            • Relación edificio-ciudad
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">May 11-13 - Semana 14</div>
+                        <div class="timeline-title">Semana de Colchón</div>
+                        <div class="timeline-description">
+                            • <strong>Lun 11:</strong> Desarrollo Módulo 4<br>
+                            • <strong>Mié 13:</strong> Desarrollo Módulo 4<br>
+                            • Preparación entrega final
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item lab1">
+                        <div class="timeline-date">May 18 - Semana 15</div>
+                        <div class="timeline-title">🏆 ENTREGA MÓDULO 4 (10%)</div>
+                        <div class="timeline-description">
+                            <strong>Entrega Final</strong><br><br>
+                            • Síntesis completa del análisis morfológico<br>
+                            • Conclusiones sobre la ciudad estudiada<br>
+                            • Lecciones proyectuales encontradas
+                        </div>
+                        <span class="priority alta">ENTREGA FINAL - 10%</span>
+                    </div>
+                    
+                    <div class="timeline-item clase">
+                        <div class="timeline-date">May 20 - Semana 15</div>
+                        <div class="timeline-title">Entrega Taller de Proyectos</div>
+                        <div class="timeline-description">
+                            • Evaluación de taller de proyectos (10%)<br>
+                            • Cierre del semestre<br><br>
+                            <strong>Nota SIA:</strong> 100%
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LABORATORIOS -->
+            <div id="laboratorios" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">🔬 Los 3 Laboratorios del Curso</h2>
+                
+                <div class="tips">
+                    <h3>📚 Enfoque del Curso</h3>
+                    <p style="color: #155724; margin-top: 10px;">
+                        El curso trabaja con <strong>tres escalas de análisis</strong> urbano:<br>
+                        1️⃣ <strong>Ciudad-Territorio:</strong> La ciudad como totalidad<br>
+                        2️⃣ <strong>Sectores Urbanos:</strong> La ciudad como conjunto de partes<br>
+                        3️⃣ <strong>Recintos Urbanos:</strong> El lugar de la arquitectura en la ciudad
+                    </p>
+                </div>
+                
+                <div class="lab-box">
+                    <h3>📍 Laboratorio 1: PROYECTAR LA CIUDAD (40%)</h3>
+                    <div class="lab-content">
+                        <strong>Escala:</strong> Ciudad y Territorio<br>
+                        <strong>Fecha entrega:</strong> 23 de febrero<br><br>
+                        
+                        <strong>Objetivo:</strong> Reconocer los componentes básicos que configuran la expresión morfológica de la ciudad.<br><br>
+                        
+                        <strong>Componentes a analizar:</strong><br>
+                        <strong>1. ESPACIO GEOGRÁFICO</strong>
+                        <ul>
+                            <li>Ubicación geográfica y caracterización regional</li>
+                            <li>Relieve, hidrografía, flora, clima, fauna</li>
+                            <li>Infraestructuras: carreteras, ferrocarriles, obras</li>
+                            <li>Línea del tiempo: eventos sociales, culturales, económicos</li>
+                            <li>Población y estratificación</li>
+                            <li>Roll urbano regional</li>
+                        </ul>
+                        
+                        <strong>2. ESPACIO URBANO PÚBLICO Y PRIVADO</strong>
+                        <ul>
+                            <li>Plano Nolli (figura/fondo, lleno/vacío)</li>
+                            <li>Ocupación del primer piso</li>
+                            <li>Edificio público vs espacio urbano</li>
+                        </ul>
+                        
+                        <strong>3. ELEMENTOS ESTRUCTURANTES Y ESTRUCTURADOS</strong>
+                        <ul>
+                            <li>Rasgos singulares naturales y artificiales</li>
+                            <li>Plano topográfico y aerofotogramétrico</li>
+                        </ul>
+                        
+                        <strong>4. TRAZADO</strong>
+                        <ul>
+                            <li>Desarrollo histórico (mínimo 3 etapas)</li>
+                            <li>Tipos de trazado</li>
+                            <li>Aparición de vías, ejes, vacíos urbanos</li>
+                            <li>Sistema verde y elementos naturales</li>
+                        </ul>
+                        
+                        <strong>Formato:</strong> Presentación digital tipo blog (PowerPoint) con planimetrías 1:10.000 y 1:5.000
+                    </div>
+                </div>
+                
+                <div class="lab-box" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                    <h3>📍 Laboratorio 2: LA CIUDAD COMO PARTES (20%)</h3>
+                    <div class="lab-content">
+                        <strong>Escala:</strong> Sectores Urbanos<br>
+                        <strong>Fecha entrega:</strong> 23 de marzo<br><br>
+                        
+                        <strong>Objetivo:</strong> Identificar un sector urbano con identidad propia y analizar cómo se relaciona con la ciudad completa.<br><br>
+                        
+                        <strong>Elementos a estudiar:</strong>
+                        <ul>
+                            <li><strong>Nodo:</strong> Puntos de concentración de actividad</li>
+                            <li><strong>Tensor:</strong> Ejes articuladores</li>
+                            <li><strong>Zócalo Urbano:</strong> Plano horizontal de la ciudad</li>
+                            <li><strong>Calle:</strong> Espacio de circulación y convivencia</li>
+                            <li><strong>Plaza:</strong> Espacio de encuentro</li>
+                            <li><strong>Monumento:</strong> Hitos urbanos</li>
+                        </ul>
+                        
+                        <strong>Análisis visual:</strong>
+                        <ul>
+                            <li>Tejido urbano</li>
+                            <li>Textura urbana</li>
+                            <li>Granulometría (tamaño de manzanas)</li>
+                        </ul>
+                        
+                        <strong>Estrategias urbanas (Manuel de Solà-Morales):</strong>
+                        <ul>
+                            <li>Cambiar</li>
+                            <li>Añadir</li>
+                            <li>Quitar</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lab-box" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                    <h3>📍 Laboratorio 3: PROYECTAR EL LUGAR (30%)</h3>
+                    <div class="lab-content">
+                        <strong>Escala:</strong> Recintos Urbanos - Arquitectura en la Ciudad<br>
+                        <strong>Fecha entrega:</strong> 27 de abril<br><br>
+                        
+                        <strong>Objetivo:</strong> Entender cómo la arquitectura construye el vacío urbano a partir del plano horizontal (calle) y el plano vertical (edificio).<br><br>
+                        
+                        <strong>Elementos de análisis:</strong>
+                        <ul>
+                            <li><strong>Zócalo urbano:</strong> Relación edificio-calle</li>
+                            <li><strong>Alineación:</strong> Continuidad de fachadas</li>
+                            <li><strong>Perfil urbano:</strong> Silueta de la ciudad</li>
+                            <li><strong>Secuencia de vacíos:</strong> Calles y plazas</li>
+                            <li><strong>Manzana:</strong> Unidad básica del tejido</li>
+                            <li><strong>Lote:</strong> Geometría y tamaño</li>
+                        </ul>
+                        
+                        <strong>Análisis del recinto:</strong>
+                        <ul>
+                            <li>Plantas del recinto urbano</li>
+                            <li>Cortes mostrando relación edificio-calle</li>
+                            <li>Fachadas y zócalo urbano</li>
+                            <li>Perspectivas a nivel peatonal</li>
+                            <li>Elementos singulares vs arquitectura plural</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="recursos">
+                    <h3>📐 Método de Análisis por Componentes</h3>
+                    <p>La técnica de capas (layers) permite:</p>
+                    <ul>
+                        <li><strong>Identificar:</strong> Reconocer y describir cada componente</li>
+                        <li><strong>Clasificar:</strong> Agrupar según características</li>
+                        <li><strong>Definir su rol:</strong> Entender cómo se articula con los demás</li>
+                        <li><strong>Encontrar interrelaciones:</strong> Ver cómo funcionan juntos</li>
+                        <li><strong>Estudiar transformaciones:</strong> Evolución histórica</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- METODOLOGÍA -->
+            <div id="metodologia" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">📐 Metodología de Análisis</h2>
+                
+                <div class="tips">
+                    <h3>🎨 Palabras Clave del Curso</h3>
+                    <ul>
+                        <li><strong>Geografía, lugar y memoria</strong></li>
+                        <li><strong>Morfología y espacio</strong></li>
+                        <li><strong>Trazado y geometría</strong></li>
+                        <li><strong>Estructurante y estructurado</strong></li>
+                        <li><strong>Escalas, relaciones y sistemas</strong></li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">🗂️ Componentes de la Ciudad a Analizar</h3>
+                
+                <div class="component-grid">
+                    <div class="component-card" style="border-color: #3498db;">
+                        <h4>GEOGRAFÍA</h4>
+                        <p>Topografía<br>Hidrografía<br>Clima</p>
+                    </div>
+                    <div class="component-card" style="border-color: #e74c3c;">
+                        <h4>TRAZADO</h4>
+                        <p>Morfología<br>Viario<br>Arquitectura</p>
+                    </div>
+                    <div class="component-card" style="border-color: #2ecc71;">
+                        <h4>ACTIVIDAD</h4>
+                        <p>Comunitarias<br>Privadas</p>
+                    </div>
+                    <div class="component-card" style="border-color: #f39c12;">
+                        <h4>HIDROGRAFÍA</h4>
+                        <p>Ríos<br>Quebradas<br>Cuerpos de agua</p>
+                    </div>
+                    <div class="component-card" style="border-color: #9b59b6;">
+                        <h4>VERDE URBANO</h4>
+                        <p>Parques<br>Árboles<br>Cobertura vegetal</p>
+                    </div>
+                    <div class="component-card" style="border-color: #1abc9c;">
+                        <h4>CONSTRUIDO</h4>
+                        <p>Edificaciones<br>Tejido urbano<br>Densidad</p>
+                    </div>
+                    <div class="component-card" style="border-color: #34495e;">
+                        <h4>ESPACIO PÚBLICO</h4>
+                        <p>Calles<br>Plazas<br>Parques</p>
+                    </div>
+                    <div class="component-card" style="border-color: #e67e22;">
+                        <h4>VIALIDAD</h4>
+                        <p>Nacional<br>Regional<br>Local</p>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">📊 Técnica de Capas (Layers)</h3>
+                
+                <div class="recursos">
+                    <h3>Recomendaciones Técnicas</h3>
+                    <ul>
+                        <li>Identificar la región por medios planimétricos, todo dibujado</li>
+                        <li>Colores por capa diferenciados</li>
+                        <li>Fondo blanco en las diapositivas</li>
+                        <li>Las diapositivas deben contener el mínimo de textos</li>
+                        <li>Adjuntar un guión escrito</li>
+                        <li>Espacializar a partir de figuras 3D</li>
+                        <li>Aplicar normas ICONTEC</li>
+                        <li>Usar diagramas explicativos</li>
+                        <li>Redibujo como técnica de reconocimiento</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">🗺️ Clasificación: Tipos Naturales y Modelos</h3>
+                
+                <div class="week-grid">
+                    <div class="week-card">
+                        <h3>Tipos Naturales (Geografía)</h3>
+                        <ul class="week-tasks">
+                            <li>Mar</li>
+                            <li>Río</li>
+                            <li>Montaña: cima, ladera, pie de monte, planicie</li>
+                            <li>Valle</li>
+                            <li>Llano: planicie, promontorio</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3>Modelos Teóricos Urbanos</h3>
+                        <ul class="week-tasks">
+                            <li>Centralizada</li>
+                            <li>Damero / Retícula</li>
+                            <li>Lineal</li>
+                            <li>Orgánica</li>
+                            <li>Radioconcéntrica</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tips" style="margin-top: 30px;">
+                    <h3>💡 Cita del Curso</h3>
+                    <p style="color: #155724; font-style: italic; margin-top: 10px;">
+                        <strong>"El objetivo del diseño urbano es la organización de la forma física, es decir la percibida de la ciudad"</strong><br>
+                        — Paul Spreiregen, Compendio de Arquitectura Urbana, pág. 113
+                    </p>
+                </div>
+            </div>
+            
+            <!-- CIUDADES -->
+            <div id="ciudades" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">🌆 Ciudades de Estudio</h2>
+                
+                <div class="tips">
+                    <h3>📍 Objeto de Estudio</h3>
+                    <p style="color: #155724; margin-top: 10px;">
+                        El curso toma como objeto de estudio morfológico la <strong>ciudad colombiana</strong>. A cada estudiante se le asigna una ciudad para analizar durante todo el semestre a través de las tres escalas de análisis.
+                    </p>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">Ejemplos de Ciudades Estudiadas en Semestres Anteriores</h3>
+                
+                <div class="cities-list">
+                    <div class="city-item">Puerto Nare</div>
+                    <div class="city-item">Cisneros</div>
+                    <div class="city-item">La Pintada</div>
+                    <div class="city-item">Medellín</div>
+                    <div class="city-item">Bogotá</div>
+                    <div class="city-item">Buga</div>
+                    <div class="city-item">Cali</div>
+                    <div class="city-item">Cartagena</div>
+                    <div class="city-item">Barranquilla</div>
+                    <div class="city-item">Manizales</div>
+                    <div class="city-item">Armenia</div>
+                    <div class="city-item">Pereira</div>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">🔍 Qué Analizar en Tu Ciudad</h3>
+                
+                <div class="week-grid">
+                    <div class="week-card">
+                        <h3>Escala Regional</h3>
+                        <ul class="week-tasks">
+                            <li>Ubicación en Colombia</li>
+                            <li>Región natural</li>
+                            <li>Conexiones regionales</li>
+                            <li>Red de ciudades cercanas</li>
+                            <li>Rol en la región</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3>Escala Urbana</h3>
+                        <ul class="week-tasks">
+                            <li>Trazado fundacional</li>
+                            <li>Crecimiento histórico</li>
+                            <li>Elementos estructurantes</li>
+                            <li>Sistema verde</li>
+                            <li>Espacio público</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3>Escala Sectorial</h3>
+                        <ul class="week-tasks">
+                            <li>Barrios característicos</li>
+                            <li>Centro histórico</li>
+                            <li>Tejido urbano</li>
+                            <li>Granulometría</li>
+                            <li>Equipamientos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-card">
+                        <h3>Escala del Recinto</h3>
+                        <ul class="week-tasks">
+                            <li>Plaza principal</li>
+                            <li>Calles importantes</li>
+                            <li>Relación edificio-calle</li>
+                            <li>Zócalo urbano</li>
+                            <li>Perfil urbano</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="recursos" style="margin-top: 30px;">
+                    <h3>🗺️ Herramientas de Mapeo Recomendadas</h3>
+                    <ul>
+                        <li><strong>Google Earth:</strong> <a href="https://www.google.com/intl/es/earth/" target="_blank">google.com/earth</a></li>
+                        <li><strong>Bing Maps Aerial:</strong> <a href="https://www.bing.com/maps/aerial" target="_blank">bing.com/maps/aerial</a></li>
+                        <li><strong>GeoMedellín:</strong> <a href="https://www.medellin.gov.co/geomedellin/index.hyg" target="_blank">medellin.gov.co/geomedellin</a></li>
+                        <li><strong>MapGIS Medellín:</strong> <a href="https://www.medellin.gov.co/MAPGISV5_WEB/mapa.jsp?aplicacion=0" target="_blank">Portal cartográfico</a></li>
+                        <li><strong>Satellites.pro Colombia:</strong> Vistas satelitales detalladas</li>
+                        <li><strong>Mapas Bogotá:</strong> <a href="https://mapas.bogota.gov.co/" target="_blank">mapas.bogota.gov.co</a></li>
+                        <li><strong>Portal Geográfico Metropolitano:</strong> <a href="https://idem.metropol.gov.co/" target="_blank">Área Metropolitana</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- RECURSOS -->
+            <div id="recursos" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">📚 Recursos y Bibliografía</h2>
+                
+                <div class="recursos">
+                    <h3>📖 Bibliografía Específica</h3>
+                    <ul>
+                        <li><strong>Edmund Bacon (1969)</strong> - Design of Cities. MIT, Cambridge</li>
+                        <li><strong>Gordon Cullen (1978)</strong> - El Paisaje Urbano. Blume, Barcelona</li>
+                        <li><strong>Manuel de Solà-Morales (1997)</strong> - Formas de crecimiento urbano. Edicions UPC, Barcelona</li>
+                        <li><strong>Kevin Lynch (1976)</strong> - La Imagen de la Ciudad. Infinito, Buenos Aires</li>
+                        <li><strong>Rob Krier (1985)</strong> - El Espacio Urbano. GG, Barcelona</li>
+                        <li><strong>Camilo Sitte (1979)</strong> - Diseño de ciudades según principios artísticos. GG, Barcelona</li>
+                        <li><strong>Paul Spreiregen (1974)</strong> - Compendio de arquitectura urbana. GG, Barcelona</li>
+                        <li><strong>A.E.J. Morris (1984)</strong> - Historia de la Forma Urbana. GG, Barcelona</li>
+                        <li><strong>Aldo Rossi (1992)</strong> - La Arquitectura de la Ciudad. GG, Barcelona</li>
+                        <li><strong>July Esteban Noguera (2003)</strong> - La ordenación urbanística: conceptos, herramientas y prácticas. Electa</li>
+                    </ul>
+                </div>
+                
+                <div class="recursos">
+                    <h3>📖 Bibliografía Complementaria</h3>
+                    <ul>
+                        <li><strong>Leonardo Benévolo</strong> - La ciudad del Renacimiento</li>
+                        <li><strong>Allan Jacobs (1995)</strong> - Great Streets. MIT</li>
+                        <li><strong>Geoffrey y Susan Jellicoe (1995)</strong> - El paisaje del hombre</li>
+                        <li><strong>León Krier (2010)</strong> - Arquitectura: elección o destino adverso</li>
+                        <li><strong>Xavier Monteys (1996)</strong> - La gran máquina: la ciudad en Le Corbusier</li>
+                        <li><strong>Richard Rogers (2001)</strong> - Ciudades para un pequeño planeta</li>
+                        <li><strong>Jaramillo & Perfetti (1993)</strong> - Cartografía urbana de Medellín 1790-1950</li>
+                        <li><strong>Jorge Restrepo</strong> - Medellín: su origen, progreso y desarrollo</li>
+                    </ul>
+                </div>
+                
+                <div class="recursos">
+                    <h3>🎬 Proyectos Paradigmáticos a Estudiar</h3>
+                    <ul>
+                        <li>1. El Ágora y la Acrópolis de Atenas</li>
+                        <li>2. El plan de Roma de Sixto V</li>
+                        <li>3. Paris de Haussmann</li>
+                        <li>4. Barcelona de Cerdà</li>
+                        <li>5. Ciudad radiante - Le Corbusier</li>
+                        <li>6. Brasilia</li>
+                        <li>7. Plan Piloto para Medellín</li>
+                    </ul>
+                </div>
+                
+                <div class="tips" style="margin-top: 30px;">
+                    <h3>📝 Temas Urbanos Contemporáneos</h3>
+                    <p style="color: #155724; margin-top: 10px;">Cada estudiante investigará uno de estos temas:</p>
+                    <ul style="color: #155724;">
+                        <li>1. Área urbana, rural y de reserva</li>
+                        <li>2. Centralidades urbanas</li>
+                        <li>3. Ciudad compacta: límite y tamaño</li>
+                        <li>4. Costos del suelo y obligaciones urbanas</li>
+                        <li>5. Densidad urbana</li>
+                        <li>6. Equipamientos y servicios urbanos</li>
+                        <li>7. Medio ambiente y sostenibilidad</li>
+                        <li>8. Modelo urbano</li>
+                        <li>9. Movilidad</li>
+                        <li>10. Normatividad y gestión</li>
+                        <li>11. Cambio climático y ecosistemas</li>
+                        <li>12. Usos del suelo y convivencia</li>
+                        <li>13. Paisaje urbano</li>
+                    </ul>
+                </div>
+                
+                <div class="recursos">
+                    <h3>📞 Contacto Profesor</h3>
+                    <ul>
+                        <li><strong>Profesor:</strong> Javier Antonio Soto Hoyos</li>
+                        <li><strong>Email:</strong> jasoto@unal.edu.co</li>
+                        <li><strong>Horario:</strong> Lunes 14:00-18:00 / Miércoles 16:00-18:00</li>
+                        <li><strong>Salón:</strong> Aula 401-402</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- EVALUACIÓN -->
+            <div id="evaluacion" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">📊 Sistema de Evaluación</h2>
+                
+                <div class="tips">
+                    <h3>⚠️ Requisitos Importantes</h3>
+                    <ul>
+                        <li><strong>Asistencia mínima:</strong> 90% obligatoria para aprobar</li>
+                        <li><strong>Trabajo individual:</strong> Cada estudiante analiza una ciudad</li>
+                        <li><strong>Proceso continuo:</strong> Cada laboratorio es base para el siguiente</li>
+                        <li><strong>Validable, no habilitable</strong></li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">Distribución de Notas</h3>
+                
+                <table class="evaluation-table">
+                    <thead>
+                        <tr>
+                            <th>MÓDULO</th>
+                            <th>DESCRIPCIÓN</th>
+                            <th>FECHA</th>
+                            <th>VALOR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Módulo 1</strong></td>
+                            <td>Laboratorio 1: Proyectar la Ciudad</td>
+                            <td>23 febrero</td>
+                            <td><strong>40%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Módulo 2</strong></td>
+                            <td>Laboratorio 2: Ciudad como Partes</td>
+                            <td>23 marzo</td>
+                            <td><strong>20%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Módulo 3</strong></td>
+                            <td>Laboratorio 3: Proyectar el Lugar</td>
+                            <td>27 abril</td>
+                            <td><strong>30%</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Módulo 4</strong></td>
+                            <td>Entrega Final</td>
+                            <td>18 mayo</td>
+                            <td><strong>10%</strong></td>
+                        </tr>
+                        <tr style="background: #d4edda; font-weight: bold;">
+                            <td colspan="3">TOTAL</td>
+                            <td>100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">Notas en el SIA</h3>
+                
+                <div class="week-grid">
+                    <div class="week-card" style="border-left: 4px solid #3498db;">
+                        <h3>30% SIA</h3>
+                        <p style="margin: 10px 0;">Módulo 1 + Módulo 2</p>
+                        <ul class="week-tasks">
+                            <li>Lab 1: 40%</li>
+                            <li>Lab 2: 20%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-card" style="border-left: 4px solid #2ecc71;">
+                        <h3>60% SIA</h3>
+                        <p style="margin: 10px 0;">Módulo 3</p>
+                        <ul class="week-tasks">
+                            <li>Lab 3: 30%</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-card" style="border-left: 4px solid #f39c12;">
+                        <h3>100% SIA</h3>
+                        <p style="margin: 10px 0;">Módulo 4 Final</p>
+                        <ul class="week-tasks">
+                            <li>Entrega final: 10%</li>
+                            <li>Taller proyectos: 10%</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">Criterios Evaluativos</h3>
+                
+                <div class="recursos">
+                    <h3>Qué se evalúa en cada entrega:</h3>
+                    <ul>
+                        <li><strong>Método de recolección de información:</strong> Rigor en la investigación</li>
+                        <li><strong>Cantidad de información:</strong> Profundidad del análisis</li>
+                        <li><strong>Análisis:</strong> Capacidad de interpretación</li>
+                        <li><strong>Información adicional:</strong> Fuentes complementarias</li>
+                        <li><strong>Planchas individuales por temática:</strong> Organización visual</li>
+                        <li><strong>Dibujo arquitectónico:</strong> Calidad gráfica</li>
+                        <li><strong>Escala y línea:</strong> Precisión técnica</li>
+                        <li><strong>Planta, sección, fachada, axonométrico:</strong> Representación completa</li>
+                    </ul>
+                </div>
+                
+                <div class="tips" style="margin-top: 30px;">
+                    <h3>💡 Recomendaciones para Éxito en el Curso</h3>
+                    <ul>
+                        <li>Comienza la investigación de tu ciudad desde la semana 1</li>
+                        <li>Usa el redibujo como técnica de aprendizaje</li>
+                        <li>Mantén todas las capas de análisis organizadas</li>
+                        <li>Documenta con fotografías y visitas si es posible</li>
+                        <li>Estudia los proyectos paradigmáticos</li>
+                        <li>Participa activamente en las clases teóricas</li>
+                        <li>Consulta la bibliografía recomendada</li>
+                        <li>Cada laboratorio construye sobre el anterior - no los veas como separados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(checkbox => {
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+            
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+        });
+    </script>
+</body>
+</html>
